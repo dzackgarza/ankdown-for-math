@@ -27,6 +27,20 @@ title: "Sample Deck"
     - $F = ma$
 ```
 
+A card can supply a stable ID on its front div:
+
+```markdown
+-   ::: {card-id="euler-identity"}
+    Euler's identity
+    :::
+
+    - $e^{i\pi} + 1 = 0$
+```
+
+The filter emits this value as the card's JSON `id` and removes the `card-id`
+attribute from its rendered front. Package GUIDs depend on the rendered front and
+back content; changing only the supplied ID keeps the same package GUID.
+
 ### 3. Compiling
 Run the following command to generate your deck:
 

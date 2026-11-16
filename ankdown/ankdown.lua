@@ -120,6 +120,11 @@ function process_list(list)
         local processed_blocks = pandoc.walk_block(pandoc.Div(item_blocks), media_filter).content
 
         if #processed_blocks >= 1 then
+            local card_id
+            if processed_blocks[1].t == 'Div' then
+                card_id = processed_blocks[1].attributes['card-id']
+                processed_blocks[1].attributes['card-id'] = nil
+            end
             local front = blocks_to_html({processed_blocks[1]})
             local back_parts = {}
             local card_tags = {}
@@ -146,6 +151,7 @@ function process_list(list)
             end
 
             table.insert(cards, {
+                id = card_id,
                 front = front,
                 back = table.concat(back_parts, "<br>"),
                 tags = card_tags
@@ -175,7 +181,7 @@ function Pandoc(doc)
     
     local final_cards = {}
     for _, card in ipairs(cards) do
-        local c = {front = card.front, back = card.back}
+        local c = {id = card.id, front = card.front, back = card.back}
         -- Only include tags if they are not empty to avoid JSON {} vs [] ambiguity
         if #card.tags > 0 then c.tags = card.tags end
         table.insert(final_cards, c)

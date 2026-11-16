@@ -57,6 +57,7 @@ def load_renderer_assets(path: Path | None) -> RendererAssets:
 
 
 class Card(BaseModel):
+    id: str | None = Field(default=None, min_length=1)
     front: str
     back: str
     tags: List[str] = Field(default_factory=list)
