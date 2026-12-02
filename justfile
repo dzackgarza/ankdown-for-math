@@ -2,17 +2,21 @@
 default:
     @just --list
 
-# Run the test suite
+[private]
 test:
     uv run --no-project --with-requirements requirements.txt --with pytest python -m pytest -q
 
-# CI entry point (used by the pre-push hook)
+[private]
 test-ci: test
 
-# Run the fast commit check; the commit hook runs this
+[private]
 test-commit:
     @just -f ~/ai-review-ci/justfiles/docs-and-configs.just -d . test-commit
 
-# Run the fast push check; the push hook runs this
+[private]
 test-push:
     @just -f ~/ai-review-ci/justfiles/docs-and-configs.just -d . test-push
+
+[doc("Run one test file or an exact case in that file.")]
+test-file file case="":
+    @ai-test-focus --runner pytest --file {{quote(file)}} {{if case == "" { "" } else { "--case " + quote(case) }}}
