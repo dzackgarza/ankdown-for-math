@@ -1,0 +1,1462 @@
+{
+  "_stage": "computed",
+  "projectId": "ankdown-for-math",
+  "project": {
+    "id": "ankdown-for-math",
+    "title": "Ankdown for math architecture",
+    "metadata": {
+      "description": "Source-derived semantic architecture at e6b0c42b6f6a87e5b307e7562be15185e155021f"
+    }
+  },
+  "specification": {
+    "tags": {
+      "build": {
+        "color": "tomato"
+      },
+      "external": {
+        "color": "grass"
+      },
+      "generated": {
+        "color": "blue"
+      },
+      "legacy": {
+        "color": "ruby"
+      },
+      "owned": {
+        "color": "orange"
+      },
+      "test": {
+        "color": "indigo"
+      },
+      "upstream": {
+        "color": "pink"
+      }
+    },
+    "elements": {
+      "repository": {
+        "style": {}
+      },
+      "application": {
+        "style": {}
+      },
+      "library": {
+        "style": {}
+      },
+      "subsystem": {
+        "style": {}
+      },
+      "datastore": {
+        "style": {
+          "shape": "cylinder"
+        }
+      },
+      "externalProcess": {
+        "style": {}
+      },
+      "externalService": {
+        "style": {}
+      },
+      "actor": {
+        "style": {}
+      }
+    },
+    "relationships": {},
+    "deployments": {},
+    "metadataKeys": [
+      "entrypoints",
+      "evidence",
+      "ownership",
+      "sourcePaths",
+      "sourceRevision",
+      "state"
+    ],
+    "customColors": {}
+  },
+  "elements": {
+    "project": {
+      "metadata": {
+        "sourcePaths": [
+          "setup.py",
+          "ankdown/cli.py"
+        ],
+        "ownership": "GitHub identifies this repository as a fork of benwr/ankdown. setup.py retains the upstream project attribution. The legacy delimiter compiler is retained separately from the repository-maintained Cyclopts/Pandoc route; upstream-derived source and the current integration are both represented. No commit-by-commit authorship attribution is inferred.",
+        "sourceRevision": "e6b0c42b6f6a87e5b307e7562be15185e155021f"
+      },
+      "style": {},
+      "links": [
+        {
+          "url": "https://github.com/dzackgarza/ankdown-for-math/blob/e6b0c42b6f6a87e5b307e7562be15185e155021f/setup.py",
+          "title": "setup.py"
+        },
+        {
+          "url": "https://github.com/dzackgarza/ankdown-for-math/blob/e6b0c42b6f6a87e5b307e7562be15185e155021f/ankdown/cli.py",
+          "title": "ankdown/cli.py"
+        }
+      ],
+      "tags": [
+        "owned"
+      ],
+      "technology": "Python; Pandoc Lua; Anki HTML/JavaScript",
+      "description": {
+        "txt": "Converts Markdown flashcard decks into Anki packages. The installed Cyclopts CLI delegates Markdown parsing to a Pandoc Lua filter, validates its JSON result, and packages HTML cards, local media, and mathematical rendering assets with genanki. A separate legacy delimiter-based compiler remains implemented in the tree."
+      },
+      "title": "Ankdown for math",
+      "kind": "repository",
+      "id": "project"
+    },
+    "pandoc": {
+      "metadata": {
+        "ownership": "External dependency; implementation is outside this repository"
+      },
+      "style": {},
+      "tags": [
+        "external"
+      ],
+      "technology": "subprocess argv; stdout JSON",
+      "description": {
+        "txt": "Parses Markdown and hosts the repository Lua filter."
+      },
+      "title": "Pandoc",
+      "kind": "externalProcess",
+      "id": "pandoc"
+    },
+    "tex": {
+      "metadata": {
+        "ownership": "External dependency; implementation is outside this repository"
+      },
+      "style": {},
+      "tags": [
+        "external"
+      ],
+      "technology": "Lua os.execute; local files",
+      "description": {
+        "txt": "pdflatex compiles TikZ and pdf2svg converts the resulting PDF."
+      },
+      "title": "TeX and SVG tools",
+      "kind": "externalProcess",
+      "id": "tex"
+    },
+    "macros": {
+      "metadata": {
+        "ownership": "External dependency; implementation is outside this repository"
+      },
+      "style": {},
+      "tags": [
+        "external"
+      ],
+      "technology": "HTTPS urllib requests",
+      "description": {
+        "txt": "Provides the default macro JSON and stmaryrd JavaScript from the configured raw GitHub URLs; an explicit local renderer-assets JSON can replace the fetch."
+      },
+      "title": "pandoc-config assets",
+      "kind": "externalService",
+      "id": "macros"
+    },
+    "anki": {
+      "metadata": {
+        "ownership": "External dependency; implementation is outside this repository"
+      },
+      "style": {},
+      "tags": [
+        "external"
+      ],
+      "technology": ".apkg; HTML; JavaScript",
+      "description": {
+        "txt": "Imports generated packages and renders cards, loading the MathJax 4 runtime from the configured jsDelivr URL."
+      },
+      "title": "Anki and MathJax runtime",
+      "kind": "externalProcess",
+      "id": "anki"
+    },
+    "project.pipeline": {
+      "metadata": {
+        "sourcePaths": "ankdown/cli.py",
+        "ownership": "Repository-maintained implementation in inspected tree"
+      },
+      "style": {},
+      "links": [
+        {
+          "url": "https://github.com/dzackgarza/ankdown-for-math/blob/e6b0c42b6f6a87e5b307e7562be15185e155021f/ankdown/cli.py",
+          "title": "ankdown/cli.py"
+        }
+      ],
+      "tags": [
+        "owned"
+      ],
+      "technology": "Python/Cyclopts/Pydantic",
+      "description": {
+        "txt": "Owns the current installed command and the JSON-to-package workflow."
+      },
+      "title": "Pandoc deck pipeline",
+      "kind": "application",
+      "id": "project.pipeline"
+    },
+    "project.legacy": {
+      "metadata": {
+        "sourcePaths": "ankdown/ankdown.py",
+        "entrypoints": [
+          "main",
+          "produce_cards",
+          "html_from_math_and_markdown",
+          "cards_to_apkg"
+        ],
+        "ownership": "Upstream-derived legacy implementation retained in the fork; local historical edits are not classified line by line."
+      },
+      "style": {},
+      "links": [
+        {
+          "url": "https://github.com/dzackgarza/ankdown-for-math/blob/e6b0c42b6f6a87e5b307e7562be15185e155021f/ankdown/ankdown.py",
+          "title": "ankdown/ankdown.py"
+        }
+      ],
+      "tags": [
+        "legacy",
+        "upstream"
+      ],
+      "technology": "Python; docopt; misaka; genanki",
+      "description": {
+        "txt": "Parses percent/dash-delimited fields, protects TeX spans while rendering Markdown through misaka, discovers HTML image/sound references, and writes tab-separated cards or genanki decks. It retains separate deck naming, media resolution and identifier logic."
+      },
+      "title": "Legacy delimiter compiler",
+      "kind": "application",
+      "id": "project.legacy"
+    },
+    "project.engineering": {
+      "metadata": {
+        "sourcePaths": [
+          "setup.py",
+          "tests/test_pipeline.py",
+          "tests/test_card_ids.py"
+        ],
+        "ownership": "Repository-maintained implementation in inspected tree"
+      },
+      "style": {},
+      "links": [
+        {
+          "url": "https://github.com/dzackgarza/ankdown-for-math/blob/e6b0c42b6f6a87e5b307e7562be15185e155021f/setup.py",
+          "title": "setup.py"
+        },
+        {
+          "url": "https://github.com/dzackgarza/ankdown-for-math/blob/e6b0c42b6f6a87e5b307e7562be15185e155021f/tests/test_pipeline.py",
+          "title": "tests/test_pipeline.py"
+        },
+        {
+          "url": "https://github.com/dzackgarza/ankdown-for-math/blob/e6b0c42b6f6a87e5b307e7562be15185e155021f/tests/test_card_ids.py",
+          "title": "tests/test_card_ids.py"
+        }
+      ],
+      "tags": [
+        "test",
+        "build"
+      ],
+      "technology": "setuptools; pytest; just",
+      "description": {
+        "txt": "Declares the console command, Python package data and dependencies, and supplies tests for Pandoc extraction, card identifiers, media packaging and renderer fidelity."
+      },
+      "title": "Packaging and regression fixtures",
+      "kind": "subsystem",
+      "id": "project.engineering"
+    },
+    "project.pipeline.cli": {
+      "metadata": {
+        "sourcePaths": "ankdown/cli.py",
+        "entrypoints": [
+          "app",
+          "build",
+          "compile"
+        ],
+        "ownership": "Repository-maintained implementation in inspected tree"
+      },
+      "style": {},
+      "links": [
+        {
+          "url": "https://github.com/dzackgarza/ankdown-for-math/blob/e6b0c42b6f6a87e5b307e7562be15185e155021f/ankdown/cli.py",
+          "title": "ankdown/cli.py"
+        }
+      ],
+      "tags": [
+        "owned"
+      ],
+      "technology": "Cyclopts; subprocess.run",
+      "description": {
+        "txt": "Parses build/compile arguments, resolves renderer assets once per build, recursively enumerates Markdown decks, launches Pandoc and checks its exit status before packaging."
+      },
+      "title": "Command dispatch and deck iteration",
+      "kind": "subsystem",
+      "id": "project.pipeline.cli"
+    },
+    "project.pipeline.extractor": {
+      "metadata": {
+        "sourcePaths": "ankdown/ankdown.lua",
+        "entrypoints": [
+          "Meta",
+          "Pandoc",
+          "process_list",
+          "render_tikz"
+        ],
+        "state": "Content-hashed TikZ SVGs under ankdown_media; temporary TeX/PDF compilation files in the process working directory.",
+        "ownership": "Repository-maintained implementation in inspected tree"
+      },
+      "style": {},
+      "links": [
+        {
+          "url": "https://github.com/dzackgarza/ankdown-for-math/blob/e6b0c42b6f6a87e5b307e7562be15185e155021f/ankdown/ankdown.lua",
+          "title": "ankdown/ankdown.lua"
+        }
+      ],
+      "tags": [
+        "owned"
+      ],
+      "technology": "Pandoc Lua API; pdflatex; pdf2svg",
+      "description": {
+        "txt": "Walks top-level ordered/bullet lists, turns the first block into a card front and remaining blocks into a back, extracts per-card and deck tags, rewrites local image names, converts math to HTML TeX delimiters, and emits the compiler JSON document. TikZ raw blocks are compiled to cached SVG media."
+      },
+      "title": "AST card and media extraction",
+      "kind": "subsystem",
+      "id": "project.pipeline.extractor"
+    },
+    "project.pipeline.package": {
+      "metadata": {
+        "sourcePaths": "ankdown/cli.py",
+        "entrypoints": [
+          "_compile_json",
+          "AnkdownModel.create",
+          "DeckInput",
+          "RendererAssets"
+        ],
+        "state": "Final .apkg is persistent; staging media files exist only within a temporary directory.",
+        "ownership": "Repository-maintained implementation in inspected tree"
+      },
+      "style": {},
+      "links": [
+        {
+          "url": "https://github.com/dzackgarza/ankdown-for-math/blob/e6b0c42b6f6a87e5b307e7562be15185e155021f/ankdown/cli.py",
+          "title": "ankdown/cli.py"
+        }
+      ],
+      "tags": [
+        "owned"
+      ],
+      "technology": "Pydantic; genanki; TemporaryDirectory",
+      "description": {
+        "txt": "Validates DeckInput, Card and RendererAssets, constructs a genanki model and deck, merges deck/card tags, computes content-derived note GUIDs, stages mapped local media and the generated macro JavaScript, and writes an .apkg."
+      },
+      "title": "Validated Anki package construction",
+      "kind": "subsystem",
+      "id": "project.pipeline.package"
+    },
+    "project.pipeline.renderer": {
+      "metadata": {
+        "sourcePaths": [
+          "ankdown/cli.py",
+          "ankdown/mathjax.html",
+          "ankdown/card.css"
+        ],
+        "entrypoints": [
+          "load_renderer_assets",
+          "fetch_macros",
+          "fetch_stmaryrd"
+        ],
+        "ownership": "Repository-maintained implementation in inspected tree"
+      },
+      "style": {},
+      "links": [
+        {
+          "url": "https://github.com/dzackgarza/ankdown-for-math/blob/e6b0c42b6f6a87e5b307e7562be15185e155021f/ankdown/cli.py",
+          "title": "ankdown/cli.py"
+        },
+        {
+          "url": "https://github.com/dzackgarza/ankdown-for-math/blob/e6b0c42b6f6a87e5b307e7562be15185e155021f/ankdown/mathjax.html",
+          "title": "ankdown/mathjax.html"
+        },
+        {
+          "url": "https://github.com/dzackgarza/ankdown-for-math/blob/e6b0c42b6f6a87e5b307e7562be15185e155021f/ankdown/card.css",
+          "title": "ankdown/card.css"
+        }
+      ],
+      "tags": [
+        "owned"
+      ],
+      "technology": "urllib; MathJax HTML/JavaScript; CSS",
+      "description": {
+        "txt": "Fetches or loads validated MathJax macro/stmaryrd assets and includes them as protected Anki media. The HTML template loads that media, configures MathJax 4 and initializes stmaryrd; the CSS supplies card typography."
+      },
+      "title": "Card rendering and macro asset integration",
+      "kind": "subsystem",
+      "id": "project.pipeline.renderer"
+    }
+  },
+  "relations": {
+    "xzxn5k": {
+      "links": [
+        {
+          "url": "https://github.com/dzackgarza/ankdown-for-math/blob/e6b0c42b6f6a87e5b307e7562be15185e155021f/ankdown/cli.py",
+          "title": "ankdown/cli.py:build.run"
+        }
+      ],
+      "metadata": {
+        "evidence": "ankdown/cli.py:build.run"
+      },
+      "technology": "subprocess.run",
+      "source": {
+        "model": "project.pipeline.cli"
+      },
+      "target": {
+        "model": "pandoc"
+      },
+      "id": "xzxn5k",
+      "title": "Runs Markdown through bundled Lua filter"
+    },
+    "1v7m50t": {
+      "links": [
+        {
+          "url": "https://github.com/dzackgarza/ankdown-for-math/blob/e6b0c42b6f6a87e5b307e7562be15185e155021f/ankdown/ankdown.lua",
+          "title": "ankdown/ankdown.lua:Meta and Pandoc"
+        }
+      ],
+      "metadata": {
+        "evidence": "ankdown/ankdown.lua:Meta and Pandoc"
+      },
+      "technology": "Pandoc Lua filter API",
+      "source": {
+        "model": "pandoc"
+      },
+      "target": {
+        "model": "project.pipeline.extractor"
+      },
+      "id": "1v7m50t",
+      "title": "Invokes Meta and Pandoc callbacks"
+    },
+    "1xikbw2": {
+      "links": [
+        {
+          "url": "https://github.com/dzackgarza/ankdown-for-math/blob/e6b0c42b6f6a87e5b307e7562be15185e155021f/ankdown/ankdown.lua",
+          "title": "ankdown/ankdown.lua:render_tikz"
+        }
+      ],
+      "metadata": {
+        "evidence": "ankdown/ankdown.lua:render_tikz"
+      },
+      "technology": "os.execute; PDF/SVG files",
+      "source": {
+        "model": "project.pipeline.extractor"
+      },
+      "target": {
+        "model": "tex"
+      },
+      "id": "1xikbw2",
+      "title": "Compiles content-hashed TikZ media"
+    },
+    "18ooxkf": {
+      "links": [
+        {
+          "url": "https://github.com/dzackgarza/ankdown-for-math/blob/e6b0c42b6f6a87e5b307e7562be15185e155021f/ankdown/cli.py",
+          "title": "ankdown/cli.py:build.run and compile"
+        }
+      ],
+      "metadata": {
+        "evidence": "ankdown/cli.py:build.run and compile"
+      },
+      "technology": "_compile_json",
+      "source": {
+        "model": "project.pipeline.cli"
+      },
+      "target": {
+        "model": "project.pipeline.package"
+      },
+      "id": "18ooxkf",
+      "title": "Compiles validated JSON stdout or stdin"
+    },
+    "1taz8yx": {
+      "links": [
+        {
+          "url": "https://github.com/dzackgarza/ankdown-for-math/blob/e6b0c42b6f6a87e5b307e7562be15185e155021f/ankdown/cli.py",
+          "title": "ankdown/cli.py:build"
+        }
+      ],
+      "metadata": {
+        "evidence": "ankdown/cli.py:build"
+      },
+      "technology": "load_renderer_assets",
+      "source": {
+        "model": "project.pipeline.cli"
+      },
+      "target": {
+        "model": "project.pipeline.renderer"
+      },
+      "id": "1taz8yx",
+      "title": "Resolves shared renderer assets"
+    },
+    "nw1mht": {
+      "links": [
+        {
+          "url": "https://github.com/dzackgarza/ankdown-for-math/blob/e6b0c42b6f6a87e5b307e7562be15185e155021f/ankdown/cli.py",
+          "title": "ankdown/cli.py:fetch"
+        }
+      ],
+      "metadata": {
+        "evidence": "ankdown/cli.py:fetch"
+      },
+      "technology": "urllib.request.urlopen",
+      "source": {
+        "model": "project.pipeline.renderer"
+      },
+      "target": {
+        "model": "macros"
+      },
+      "id": "nw1mht",
+      "title": "Fetches default macros and TeX package"
+    },
+    "wbtavg": {
+      "links": [
+        {
+          "url": "https://github.com/dzackgarza/ankdown-for-math/blob/e6b0c42b6f6a87e5b307e7562be15185e155021f/ankdown/cli.py",
+          "title": "ankdown/cli.py:_compile_json and AnkdownModel.create"
+        }
+      ],
+      "metadata": {
+        "evidence": "ankdown/cli.py:_compile_json and AnkdownModel.create"
+      },
+      "technology": "AnkdownModel.create; temporary JavaScript file",
+      "source": {
+        "model": "project.pipeline.package"
+      },
+      "target": {
+        "model": "project.pipeline.renderer"
+      },
+      "id": "wbtavg",
+      "title": "Bundles template, CSS and macro media"
+    },
+    "1pg743s": {
+      "links": [
+        {
+          "url": "https://github.com/dzackgarza/ankdown-for-math/blob/e6b0c42b6f6a87e5b307e7562be15185e155021f/ankdown/cli.py",
+          "title": "ankdown/cli.py:_compile_json"
+        }
+      ],
+      "metadata": {
+        "evidence": "ankdown/cli.py:_compile_json"
+      },
+      "technology": "genanki.Package.write_to_file",
+      "source": {
+        "model": "project.pipeline.package"
+      },
+      "target": {
+        "model": "anki"
+      },
+      "id": "1pg743s",
+      "title": "Writes importable package"
+    },
+    "n398ei": {
+      "links": [
+        {
+          "url": "https://github.com/dzackgarza/ankdown-for-math/blob/e6b0c42b6f6a87e5b307e7562be15185e155021f/ankdown/ankdown.py",
+          "title": "ankdown/ankdown.py:cards_to_textfile and cards_to_apkg"
+        }
+      ],
+      "metadata": {
+        "evidence": "ankdown/ankdown.py:cards_to_textfile and cards_to_apkg"
+      },
+      "technology": "tab-separated text or genanki",
+      "source": {
+        "model": "project.legacy"
+      },
+      "target": {
+        "model": "anki"
+      },
+      "id": "n398ei",
+      "title": "Writes legacy cards and packages"
+    },
+    "ewwzo5": {
+      "links": [
+        {
+          "url": "https://github.com/dzackgarza/ankdown-for-math/blob/e6b0c42b6f6a87e5b307e7562be15185e155021f/setup.py",
+          "title": "setup.py:entry_points"
+        }
+      ],
+      "metadata": {
+        "evidence": [
+          "setup.py:entry_points",
+          "tests/test_pipeline.py"
+        ]
+      },
+      "technology": "setuptools entrypoint; pytest",
+      "source": {
+        "model": "project.engineering"
+      },
+      "target": {
+        "model": "project.pipeline"
+      },
+      "id": "ewwzo5",
+      "title": "Registers and exercises current pipeline"
+    }
+  },
+  "globals": {
+    "predicates": {},
+    "dynamicPredicates": {},
+    "styles": {}
+  },
+  "views": {
+    "index": {
+      "_type": "element",
+      "tags": null,
+      "links": null,
+      "_stage": "computed",
+      "sourcePath": "model.c4",
+      "description": null,
+      "title": "Repository and external boundaries",
+      "id": "index",
+      "autoLayout": {
+        "direction": "TB"
+      },
+      "edges": [
+        {
+          "id": "1p0hqyw",
+          "parent": null,
+          "source": "project",
+          "target": "pandoc",
+          "label": "Runs Markdown through bundled Lua filter",
+          "relations": [
+            "xzxn5k"
+          ],
+          "color": "gray",
+          "line": "dashed",
+          "head": "normal",
+          "technology": "subprocess.run"
+        },
+        {
+          "id": "17egzjc",
+          "parent": null,
+          "source": "pandoc",
+          "target": "project",
+          "label": "Invokes Meta and Pandoc callbacks",
+          "relations": [
+            "1v7m50t"
+          ],
+          "color": "gray",
+          "line": "dashed",
+          "head": "normal",
+          "technology": "Pandoc Lua filter API"
+        },
+        {
+          "id": "1qm1ro6",
+          "parent": null,
+          "source": "project",
+          "target": "tex",
+          "label": "Compiles content-hashed TikZ media",
+          "relations": [
+            "1xikbw2"
+          ],
+          "color": "gray",
+          "line": "dashed",
+          "head": "normal",
+          "technology": "os.execute; PDF/SVG files"
+        },
+        {
+          "id": "1n5t4f2",
+          "parent": null,
+          "source": "project",
+          "target": "macros",
+          "label": "Fetches default macros and TeX package",
+          "relations": [
+            "nw1mht"
+          ],
+          "color": "gray",
+          "line": "dashed",
+          "head": "normal",
+          "technology": "urllib.request.urlopen"
+        },
+        {
+          "id": "6bmks2",
+          "parent": null,
+          "source": "project",
+          "target": "anki",
+          "label": "[...]",
+          "relations": [
+            "1pg743s",
+            "n398ei"
+          ],
+          "color": "gray",
+          "line": "dashed",
+          "head": "normal"
+        }
+      ],
+      "nodes": [
+        {
+          "id": "project",
+          "parent": null,
+          "level": 0,
+          "children": [],
+          "inEdges": [
+            "17egzjc"
+          ],
+          "outEdges": [
+            "1p0hqyw",
+            "1qm1ro6",
+            "1n5t4f2",
+            "6bmks2"
+          ],
+          "title": "Ankdown for math",
+          "modelRef": "project",
+          "shape": "rectangle",
+          "color": "primary",
+          "style": {
+            "opacity": 15,
+            "size": "md"
+          },
+          "description": {
+            "txt": "Converts Markdown flashcard decks into Anki packages. The installed Cyclopts CLI delegates Markdown parsing to a Pandoc Lua filter, validates its JSON result, and packages HTML cards, local media, and mathematical rendering assets with genanki. A separate legacy delimiter-based compiler remains implemented in the tree."
+          },
+          "tags": [
+            "owned"
+          ],
+          "metadata": {
+            "sourcePaths": [
+              "setup.py",
+              "ankdown/cli.py"
+            ],
+            "ownership": "GitHub identifies this repository as a fork of benwr/ankdown. setup.py retains the upstream project attribution. The legacy delimiter compiler is retained separately from the repository-maintained Cyclopts/Pandoc route; upstream-derived source and the current integration are both represented. No commit-by-commit authorship attribution is inferred.",
+            "sourceRevision": "e6b0c42b6f6a87e5b307e7562be15185e155021f"
+          },
+          "links": [
+            {
+              "url": "https://github.com/dzackgarza/ankdown-for-math/blob/e6b0c42b6f6a87e5b307e7562be15185e155021f/setup.py",
+              "title": "setup.py"
+            },
+            {
+              "url": "https://github.com/dzackgarza/ankdown-for-math/blob/e6b0c42b6f6a87e5b307e7562be15185e155021f/ankdown/cli.py",
+              "title": "ankdown/cli.py"
+            }
+          ],
+          "technology": "Python; Pandoc Lua; Anki HTML/JavaScript",
+          "kind": "repository",
+          "navigateTo": "subsystems"
+        },
+        {
+          "id": "pandoc",
+          "parent": null,
+          "level": 0,
+          "children": [],
+          "inEdges": [
+            "1p0hqyw"
+          ],
+          "outEdges": [
+            "17egzjc"
+          ],
+          "title": "Pandoc",
+          "modelRef": "pandoc",
+          "shape": "rectangle",
+          "color": "primary",
+          "style": {
+            "opacity": 15,
+            "size": "md"
+          },
+          "description": {
+            "txt": "Parses Markdown and hosts the repository Lua filter."
+          },
+          "tags": [
+            "external"
+          ],
+          "metadata": {
+            "ownership": "External dependency; implementation is outside this repository"
+          },
+          "technology": "subprocess argv; stdout JSON",
+          "kind": "externalProcess"
+        },
+        {
+          "id": "tex",
+          "parent": null,
+          "level": 0,
+          "children": [],
+          "inEdges": [
+            "1qm1ro6"
+          ],
+          "outEdges": [],
+          "title": "TeX and SVG tools",
+          "modelRef": "tex",
+          "shape": "rectangle",
+          "color": "primary",
+          "style": {
+            "opacity": 15,
+            "size": "md"
+          },
+          "description": {
+            "txt": "pdflatex compiles TikZ and pdf2svg converts the resulting PDF."
+          },
+          "tags": [
+            "external"
+          ],
+          "metadata": {
+            "ownership": "External dependency; implementation is outside this repository"
+          },
+          "technology": "Lua os.execute; local files",
+          "kind": "externalProcess"
+        },
+        {
+          "id": "macros",
+          "parent": null,
+          "level": 0,
+          "children": [],
+          "inEdges": [
+            "1n5t4f2"
+          ],
+          "outEdges": [],
+          "title": "pandoc-config assets",
+          "modelRef": "macros",
+          "shape": "rectangle",
+          "color": "primary",
+          "style": {
+            "opacity": 15,
+            "size": "md"
+          },
+          "description": {
+            "txt": "Provides the default macro JSON and stmaryrd JavaScript from the configured raw GitHub URLs; an explicit local renderer-assets JSON can replace the fetch."
+          },
+          "tags": [
+            "external"
+          ],
+          "metadata": {
+            "ownership": "External dependency; implementation is outside this repository"
+          },
+          "technology": "HTTPS urllib requests",
+          "kind": "externalService"
+        },
+        {
+          "id": "anki",
+          "parent": null,
+          "level": 0,
+          "children": [],
+          "inEdges": [
+            "6bmks2"
+          ],
+          "outEdges": [],
+          "title": "Anki and MathJax runtime",
+          "modelRef": "anki",
+          "shape": "rectangle",
+          "color": "primary",
+          "style": {
+            "opacity": 15,
+            "size": "md"
+          },
+          "description": {
+            "txt": "Imports generated packages and renders cards, loading the MathJax 4 runtime from the configured jsDelivr URL."
+          },
+          "tags": [
+            "external"
+          ],
+          "metadata": {
+            "ownership": "External dependency; implementation is outside this repository"
+          },
+          "technology": ".apkg; HTML; JavaScript",
+          "kind": "externalProcess"
+        }
+      ],
+      "hash": "gtlKn0oAGJIhNJIWNIudeCBQb3B4ZeWvt7716Kmfpfo"
+    },
+    "subsystems": {
+      "_type": "element",
+      "tags": null,
+      "links": null,
+      "viewOf": "project",
+      "_stage": "computed",
+      "sourcePath": "model.c4",
+      "description": null,
+      "title": "Major subsystems",
+      "id": "subsystems",
+      "autoLayout": {
+        "direction": "TB"
+      },
+      "edges": [
+        {
+          "id": "17c16tt",
+          "parent": null,
+          "source": "project.engineering",
+          "target": "project.pipeline",
+          "label": "Registers and exercises current pipeline",
+          "relations": [
+            "ewwzo5"
+          ],
+          "color": "gray",
+          "line": "dashed",
+          "head": "normal",
+          "technology": "setuptools entrypoint; pytest"
+        }
+      ],
+      "nodes": [
+        {
+          "id": "project.legacy",
+          "parent": null,
+          "level": 0,
+          "children": [],
+          "inEdges": [],
+          "outEdges": [],
+          "title": "Legacy delimiter compiler",
+          "modelRef": "project.legacy",
+          "shape": "rectangle",
+          "color": "primary",
+          "style": {
+            "opacity": 15,
+            "size": "md"
+          },
+          "description": {
+            "txt": "Parses percent/dash-delimited fields, protects TeX spans while rendering Markdown through misaka, discovers HTML image/sound references, and writes tab-separated cards or genanki decks. It retains separate deck naming, media resolution and identifier logic."
+          },
+          "tags": [
+            "legacy",
+            "upstream"
+          ],
+          "metadata": {
+            "sourcePaths": "ankdown/ankdown.py",
+            "entrypoints": [
+              "main",
+              "produce_cards",
+              "html_from_math_and_markdown",
+              "cards_to_apkg"
+            ],
+            "ownership": "Upstream-derived legacy implementation retained in the fork; local historical edits are not classified line by line."
+          },
+          "links": [
+            {
+              "url": "https://github.com/dzackgarza/ankdown-for-math/blob/e6b0c42b6f6a87e5b307e7562be15185e155021f/ankdown/ankdown.py",
+              "title": "ankdown/ankdown.py"
+            }
+          ],
+          "technology": "Python; docopt; misaka; genanki",
+          "kind": "application"
+        },
+        {
+          "id": "project.engineering",
+          "parent": null,
+          "level": 0,
+          "children": [],
+          "inEdges": [],
+          "outEdges": [
+            "17c16tt"
+          ],
+          "title": "Packaging and regression fixtures",
+          "modelRef": "project.engineering",
+          "shape": "rectangle",
+          "color": "primary",
+          "style": {
+            "opacity": 15,
+            "size": "md"
+          },
+          "description": {
+            "txt": "Declares the console command, Python package data and dependencies, and supplies tests for Pandoc extraction, card identifiers, media packaging and renderer fidelity."
+          },
+          "tags": [
+            "test",
+            "build"
+          ],
+          "metadata": {
+            "sourcePaths": [
+              "setup.py",
+              "tests/test_pipeline.py",
+              "tests/test_card_ids.py"
+            ],
+            "ownership": "Repository-maintained implementation in inspected tree"
+          },
+          "links": [
+            {
+              "url": "https://github.com/dzackgarza/ankdown-for-math/blob/e6b0c42b6f6a87e5b307e7562be15185e155021f/setup.py",
+              "title": "setup.py"
+            },
+            {
+              "url": "https://github.com/dzackgarza/ankdown-for-math/blob/e6b0c42b6f6a87e5b307e7562be15185e155021f/tests/test_pipeline.py",
+              "title": "tests/test_pipeline.py"
+            },
+            {
+              "url": "https://github.com/dzackgarza/ankdown-for-math/blob/e6b0c42b6f6a87e5b307e7562be15185e155021f/tests/test_card_ids.py",
+              "title": "tests/test_card_ids.py"
+            }
+          ],
+          "technology": "setuptools; pytest; just",
+          "kind": "subsystem"
+        },
+        {
+          "id": "project.pipeline",
+          "parent": null,
+          "level": 0,
+          "children": [],
+          "inEdges": [
+            "17c16tt"
+          ],
+          "outEdges": [],
+          "title": "Pandoc deck pipeline",
+          "modelRef": "project.pipeline",
+          "shape": "rectangle",
+          "color": "primary",
+          "style": {
+            "opacity": 15,
+            "size": "md"
+          },
+          "description": {
+            "txt": "Owns the current installed command and the JSON-to-package workflow."
+          },
+          "tags": [
+            "owned"
+          ],
+          "metadata": {
+            "sourcePaths": "ankdown/cli.py",
+            "ownership": "Repository-maintained implementation in inspected tree"
+          },
+          "links": [
+            {
+              "url": "https://github.com/dzackgarza/ankdown-for-math/blob/e6b0c42b6f6a87e5b307e7562be15185e155021f/ankdown/cli.py",
+              "title": "ankdown/cli.py"
+            }
+          ],
+          "technology": "Python/Cyclopts/Pydantic",
+          "kind": "application",
+          "navigateTo": "conversion"
+        }
+      ],
+      "hash": "e7sUm42Wx9qcvPLH7mj_J4Nmslj055M0Fn3KgIIaDdE"
+    },
+    "conversion": {
+      "_type": "element",
+      "tags": null,
+      "links": null,
+      "viewOf": "project.pipeline",
+      "_stage": "computed",
+      "sourcePath": "model.c4",
+      "description": null,
+      "title": "Current deck conversion flow",
+      "id": "conversion",
+      "autoLayout": {
+        "direction": "TB"
+      },
+      "edges": [
+        {
+          "id": "tl6a52",
+          "parent": null,
+          "source": "project.pipeline.cli",
+          "target": "project.pipeline.package",
+          "label": "Compiles validated JSON stdout or stdin",
+          "relations": [
+            "18ooxkf"
+          ],
+          "color": "gray",
+          "line": "dashed",
+          "head": "normal",
+          "technology": "_compile_json"
+        },
+        {
+          "id": "1or2l75",
+          "parent": null,
+          "source": "project.pipeline.cli",
+          "target": "project.pipeline.renderer",
+          "label": "Resolves shared renderer assets",
+          "relations": [
+            "1taz8yx"
+          ],
+          "color": "gray",
+          "line": "dashed",
+          "head": "normal",
+          "technology": "load_renderer_assets"
+        },
+        {
+          "id": "ecodyl",
+          "parent": null,
+          "source": "project.pipeline.package",
+          "target": "project.pipeline.renderer",
+          "label": "Bundles template, CSS and macro media",
+          "relations": [
+            "wbtavg"
+          ],
+          "color": "gray",
+          "line": "dashed",
+          "head": "normal",
+          "technology": "AnkdownModel.create; temporary JavaScript file"
+        },
+        {
+          "id": "x478b0",
+          "parent": null,
+          "source": "project.pipeline.cli",
+          "target": "pandoc",
+          "label": "Runs Markdown through bundled Lua filter",
+          "relations": [
+            "xzxn5k"
+          ],
+          "color": "gray",
+          "line": "dashed",
+          "head": "normal",
+          "technology": "subprocess.run"
+        },
+        {
+          "id": "10yutlm",
+          "parent": null,
+          "source": "pandoc",
+          "target": "project.pipeline.extractor",
+          "label": "Invokes Meta and Pandoc callbacks",
+          "relations": [
+            "1v7m50t"
+          ],
+          "color": "gray",
+          "line": "dashed",
+          "head": "normal",
+          "technology": "Pandoc Lua filter API"
+        },
+        {
+          "id": "15oowas",
+          "parent": null,
+          "source": "project.pipeline.extractor",
+          "target": "tex",
+          "label": "Compiles content-hashed TikZ media",
+          "relations": [
+            "1xikbw2"
+          ],
+          "color": "gray",
+          "line": "dashed",
+          "head": "normal",
+          "technology": "os.execute; PDF/SVG files"
+        },
+        {
+          "id": "1l6ch9d",
+          "parent": null,
+          "source": "project.pipeline.renderer",
+          "target": "macros",
+          "label": "Fetches default macros and TeX package",
+          "relations": [
+            "nw1mht"
+          ],
+          "color": "gray",
+          "line": "dashed",
+          "head": "normal",
+          "technology": "urllib.request.urlopen"
+        },
+        {
+          "id": "28z496",
+          "parent": null,
+          "source": "project.pipeline.package",
+          "target": "anki",
+          "label": "Writes importable package",
+          "relations": [
+            "1pg743s"
+          ],
+          "color": "gray",
+          "line": "dashed",
+          "head": "normal",
+          "technology": "genanki.Package.write_to_file"
+        }
+      ],
+      "nodes": [
+        {
+          "id": "project.pipeline.cli",
+          "parent": null,
+          "level": 0,
+          "children": [],
+          "inEdges": [],
+          "outEdges": [
+            "tl6a52",
+            "1or2l75",
+            "x478b0"
+          ],
+          "title": "Command dispatch and deck iteration",
+          "modelRef": "project.pipeline.cli",
+          "shape": "rectangle",
+          "color": "primary",
+          "style": {
+            "opacity": 15,
+            "size": "md"
+          },
+          "description": {
+            "txt": "Parses build/compile arguments, resolves renderer assets once per build, recursively enumerates Markdown decks, launches Pandoc and checks its exit status before packaging."
+          },
+          "tags": [
+            "owned"
+          ],
+          "metadata": {
+            "sourcePaths": "ankdown/cli.py",
+            "entrypoints": [
+              "app",
+              "build",
+              "compile"
+            ],
+            "ownership": "Repository-maintained implementation in inspected tree"
+          },
+          "links": [
+            {
+              "url": "https://github.com/dzackgarza/ankdown-for-math/blob/e6b0c42b6f6a87e5b307e7562be15185e155021f/ankdown/cli.py",
+              "title": "ankdown/cli.py"
+            }
+          ],
+          "technology": "Cyclopts; subprocess.run",
+          "kind": "subsystem"
+        },
+        {
+          "id": "project.pipeline.package",
+          "parent": null,
+          "level": 0,
+          "children": [],
+          "inEdges": [
+            "tl6a52"
+          ],
+          "outEdges": [
+            "ecodyl",
+            "28z496"
+          ],
+          "title": "Validated Anki package construction",
+          "modelRef": "project.pipeline.package",
+          "shape": "rectangle",
+          "color": "primary",
+          "style": {
+            "opacity": 15,
+            "size": "md"
+          },
+          "description": {
+            "txt": "Validates DeckInput, Card and RendererAssets, constructs a genanki model and deck, merges deck/card tags, computes content-derived note GUIDs, stages mapped local media and the generated macro JavaScript, and writes an .apkg."
+          },
+          "tags": [
+            "owned"
+          ],
+          "metadata": {
+            "sourcePaths": "ankdown/cli.py",
+            "entrypoints": [
+              "_compile_json",
+              "AnkdownModel.create",
+              "DeckInput",
+              "RendererAssets"
+            ],
+            "state": "Final .apkg is persistent; staging media files exist only within a temporary directory.",
+            "ownership": "Repository-maintained implementation in inspected tree"
+          },
+          "links": [
+            {
+              "url": "https://github.com/dzackgarza/ankdown-for-math/blob/e6b0c42b6f6a87e5b307e7562be15185e155021f/ankdown/cli.py",
+              "title": "ankdown/cli.py"
+            }
+          ],
+          "technology": "Pydantic; genanki; TemporaryDirectory",
+          "kind": "subsystem"
+        },
+        {
+          "id": "pandoc",
+          "parent": null,
+          "level": 0,
+          "children": [],
+          "inEdges": [
+            "x478b0"
+          ],
+          "outEdges": [
+            "10yutlm"
+          ],
+          "title": "Pandoc",
+          "modelRef": "pandoc",
+          "shape": "rectangle",
+          "color": "primary",
+          "style": {
+            "opacity": 15,
+            "size": "md"
+          },
+          "description": {
+            "txt": "Parses Markdown and hosts the repository Lua filter."
+          },
+          "tags": [
+            "external"
+          ],
+          "metadata": {
+            "ownership": "External dependency; implementation is outside this repository"
+          },
+          "technology": "subprocess argv; stdout JSON",
+          "kind": "externalProcess"
+        },
+        {
+          "id": "project.pipeline.renderer",
+          "parent": null,
+          "level": 0,
+          "children": [],
+          "inEdges": [
+            "1or2l75",
+            "ecodyl"
+          ],
+          "outEdges": [
+            "1l6ch9d"
+          ],
+          "title": "Card rendering and macro asset integration",
+          "modelRef": "project.pipeline.renderer",
+          "shape": "rectangle",
+          "color": "primary",
+          "style": {
+            "opacity": 15,
+            "size": "md"
+          },
+          "description": {
+            "txt": "Fetches or loads validated MathJax macro/stmaryrd assets and includes them as protected Anki media. The HTML template loads that media, configures MathJax 4 and initializes stmaryrd; the CSS supplies card typography."
+          },
+          "tags": [
+            "owned"
+          ],
+          "metadata": {
+            "sourcePaths": [
+              "ankdown/cli.py",
+              "ankdown/mathjax.html",
+              "ankdown/card.css"
+            ],
+            "entrypoints": [
+              "load_renderer_assets",
+              "fetch_macros",
+              "fetch_stmaryrd"
+            ],
+            "ownership": "Repository-maintained implementation in inspected tree"
+          },
+          "links": [
+            {
+              "url": "https://github.com/dzackgarza/ankdown-for-math/blob/e6b0c42b6f6a87e5b307e7562be15185e155021f/ankdown/cli.py",
+              "title": "ankdown/cli.py"
+            },
+            {
+              "url": "https://github.com/dzackgarza/ankdown-for-math/blob/e6b0c42b6f6a87e5b307e7562be15185e155021f/ankdown/mathjax.html",
+              "title": "ankdown/mathjax.html"
+            },
+            {
+              "url": "https://github.com/dzackgarza/ankdown-for-math/blob/e6b0c42b6f6a87e5b307e7562be15185e155021f/ankdown/card.css",
+              "title": "ankdown/card.css"
+            }
+          ],
+          "technology": "urllib; MathJax HTML/JavaScript; CSS",
+          "kind": "subsystem"
+        },
+        {
+          "id": "anki",
+          "parent": null,
+          "level": 0,
+          "children": [],
+          "inEdges": [
+            "28z496"
+          ],
+          "outEdges": [],
+          "title": "Anki and MathJax runtime",
+          "modelRef": "anki",
+          "shape": "rectangle",
+          "color": "primary",
+          "style": {
+            "opacity": 15,
+            "size": "md"
+          },
+          "description": {
+            "txt": "Imports generated packages and renders cards, loading the MathJax 4 runtime from the configured jsDelivr URL."
+          },
+          "tags": [
+            "external"
+          ],
+          "metadata": {
+            "ownership": "External dependency; implementation is outside this repository"
+          },
+          "technology": ".apkg; HTML; JavaScript",
+          "kind": "externalProcess"
+        },
+        {
+          "id": "project.pipeline.extractor",
+          "parent": null,
+          "level": 0,
+          "children": [],
+          "inEdges": [
+            "10yutlm"
+          ],
+          "outEdges": [
+            "15oowas"
+          ],
+          "title": "AST card and media extraction",
+          "modelRef": "project.pipeline.extractor",
+          "shape": "rectangle",
+          "color": "primary",
+          "style": {
+            "opacity": 15,
+            "size": "md"
+          },
+          "description": {
+            "txt": "Walks top-level ordered/bullet lists, turns the first block into a card front and remaining blocks into a back, extracts per-card and deck tags, rewrites local image names, converts math to HTML TeX delimiters, and emits the compiler JSON document. TikZ raw blocks are compiled to cached SVG media."
+          },
+          "tags": [
+            "owned"
+          ],
+          "metadata": {
+            "sourcePaths": "ankdown/ankdown.lua",
+            "entrypoints": [
+              "Meta",
+              "Pandoc",
+              "process_list",
+              "render_tikz"
+            ],
+            "state": "Content-hashed TikZ SVGs under ankdown_media; temporary TeX/PDF compilation files in the process working directory.",
+            "ownership": "Repository-maintained implementation in inspected tree"
+          },
+          "links": [
+            {
+              "url": "https://github.com/dzackgarza/ankdown-for-math/blob/e6b0c42b6f6a87e5b307e7562be15185e155021f/ankdown/ankdown.lua",
+              "title": "ankdown/ankdown.lua"
+            }
+          ],
+          "technology": "Pandoc Lua API; pdflatex; pdf2svg",
+          "kind": "subsystem"
+        },
+        {
+          "id": "macros",
+          "parent": null,
+          "level": 0,
+          "children": [],
+          "inEdges": [
+            "1l6ch9d"
+          ],
+          "outEdges": [],
+          "title": "pandoc-config assets",
+          "modelRef": "macros",
+          "shape": "rectangle",
+          "color": "primary",
+          "style": {
+            "opacity": 15,
+            "size": "md"
+          },
+          "description": {
+            "txt": "Provides the default macro JSON and stmaryrd JavaScript from the configured raw GitHub URLs; an explicit local renderer-assets JSON can replace the fetch."
+          },
+          "tags": [
+            "external"
+          ],
+          "metadata": {
+            "ownership": "External dependency; implementation is outside this repository"
+          },
+          "technology": "HTTPS urllib requests",
+          "kind": "externalService"
+        },
+        {
+          "id": "tex",
+          "parent": null,
+          "level": 0,
+          "children": [],
+          "inEdges": [
+            "15oowas"
+          ],
+          "outEdges": [],
+          "title": "TeX and SVG tools",
+          "modelRef": "tex",
+          "shape": "rectangle",
+          "color": "primary",
+          "style": {
+            "opacity": 15,
+            "size": "md"
+          },
+          "description": {
+            "txt": "pdflatex compiles TikZ and pdf2svg converts the resulting PDF."
+          },
+          "tags": [
+            "external"
+          ],
+          "metadata": {
+            "ownership": "External dependency; implementation is outside this repository"
+          },
+          "technology": "Lua os.execute; local files",
+          "kind": "externalProcess"
+        }
+      ],
+      "hash": "aYfhczVmZNJnmTiDRCWLz43NmE6HBBskP_38aQClOjQ"
+    }
+  },
+  "deployments": {
+    "elements": {},
+    "relations": {}
+  },
+  "imports": {},
+  "manualLayouts": {}
+}

@@ -1,5 +1,8 @@
 # Ankdown
 
+[Architecture map](ARCHITECTURE.md) — implemented subsystems, runtime boundaries, and source-pinned diagrams.
+
+
 A simple way to write Anki decks in Markdown using Pandoc.
 
 ## What This Is

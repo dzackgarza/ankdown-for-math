@@ -1,0 +1,8 @@
+{
+  "$schema": "https://likec4.dev/schemas/config.json",
+  "name": "ankdown-for-math",
+  "title": "Ankdown for math architecture",
+  "metadata": {
+    "description": "Source-derived semantic architecture at e6b0c42b6f6a87e5b307e7562be15185e155021f"
+  }
+}
