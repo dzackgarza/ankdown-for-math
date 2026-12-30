@@ -63,7 +63,7 @@ model {
       }
       package = subsystem "Validated Anki package construction" {
         #owned
-        description "Validates DeckInput, Card and RendererAssets, constructs a genanki model and deck, merges deck/card tags, computes content-derived note GUIDs, stages mapped local media and the generated macro JavaScript, and writes an .apkg."
+        description "Validates DeckInput, Card and RendererAssets, constructs a genanki model and deck, merges deck/card tags, uses each card's supplied GUID or derives one from its content, defines in each formula the macros it uses, stages mapped local media and the generated macro JavaScript, and writes an .apkg."
         technology "Pydantic; genanki; TemporaryDirectory"
         metadata {
           sourcePaths ["ankdown/cli.py"]
@@ -75,7 +75,7 @@ model {
       }
       renderer = subsystem "Card rendering and macro asset integration" {
         #owned
-        description "Fetches or loads validated MathJax macro/stmaryrd assets and includes them as protected Anki media. The HTML template loads that media, configures MathJax 4 and initializes stmaryrd; the CSS supplies card typography."
+        description "Fetches or loads validated MathJax macro/stmaryrd assets and records them as protected Anki media. The HTML template runs no script, so Anki's own MathJax renders the cards; the CSS supplies card typography."
         technology "urllib; MathJax HTML/JavaScript; CSS"
         metadata {
           sourcePaths ["ankdown/cli.py", "ankdown/mathjax.html", "ankdown/card.css"]
@@ -137,7 +137,7 @@ model {
   }
   anki = externalProcess "Anki and MathJax runtime" {
     #external
-    description "Imports generated packages and renders cards, loading the MathJax 4 runtime from the configured jsDelivr URL."
+    description "Imports generated packages and renders cards with the MathJax that each Anki client provides."
     technology ".apkg; HTML; JavaScript"
     metadata {
       ownership "External dependency; implementation is outside this repository"

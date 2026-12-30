@@ -162,7 +162,7 @@
       ],
       "technology": ".apkg; HTML; JavaScript",
       "description": {
-        "txt": "Imports generated packages and renders cards, loading the MathJax 4 runtime from the configured jsDelivr URL."
+        "txt": "Imports generated packages and renders cards with the MathJax that each Anki client provides."
       },
       "title": "Anki and MathJax runtime",
       "kind": "externalProcess",
@@ -339,7 +339,7 @@
       ],
       "technology": "Pydantic; genanki; TemporaryDirectory",
       "description": {
-        "txt": "Validates DeckInput, Card and RendererAssets, constructs a genanki model and deck, merges deck/card tags, computes content-derived note GUIDs, stages mapped local media and the generated macro JavaScript, and writes an .apkg."
+        "txt": "Validates DeckInput, Card and RendererAssets, constructs a genanki model and deck, merges deck/card tags, uses each card's supplied GUID or derives one from its content, defines in each formula the macros it uses, stages mapped local media and the generated macro JavaScript, and writes an .apkg."
       },
       "title": "Validated Anki package construction",
       "kind": "subsystem",
@@ -379,7 +379,7 @@
       ],
       "technology": "urllib; MathJax HTML/JavaScript; CSS",
       "description": {
-        "txt": "Fetches or loads validated MathJax macro/stmaryrd assets and includes them as protected Anki media. The HTML template loads that media, configures MathJax 4 and initializes stmaryrd; the CSS supplies card typography."
+        "txt": "Fetches or loads validated MathJax macro/stmaryrd assets and records them as protected Anki media. The HTML template runs no script, so Anki's own MathJax renders the cards; the CSS supplies card typography."
       },
       "title": "Card rendering and macro asset integration",
       "kind": "subsystem",
@@ -839,7 +839,7 @@
             "size": "md"
           },
           "description": {
-            "txt": "Imports generated packages and renders cards, loading the MathJax 4 runtime from the configured jsDelivr URL."
+            "txt": "Imports generated packages and renders cards with the MathJax that each Anki client provides."
           },
           "tags": [
             "external"
@@ -1205,7 +1205,7 @@
             "size": "md"
           },
           "description": {
-            "txt": "Validates DeckInput, Card and RendererAssets, constructs a genanki model and deck, merges deck/card tags, computes content-derived note GUIDs, stages mapped local media and the generated macro JavaScript, and writes an .apkg."
+            "txt": "Validates DeckInput, Card and RendererAssets, constructs a genanki model and deck, merges deck/card tags, uses each card's supplied GUID or derives one from its content, defines in each formula the macros it uses, stages mapped local media and the generated macro JavaScript, and writes an .apkg."
           },
           "tags": [
             "owned"
@@ -1282,7 +1282,7 @@
             "size": "md"
           },
           "description": {
-            "txt": "Fetches or loads validated MathJax macro/stmaryrd assets and includes them as protected Anki media. The HTML template loads that media, configures MathJax 4 and initializes stmaryrd; the CSS supplies card typography."
+            "txt": "Fetches or loads validated MathJax macro/stmaryrd assets and records them as protected Anki media. The HTML template runs no script, so Anki's own MathJax renders the cards; the CSS supplies card typography."
           },
           "tags": [
             "owned"
@@ -1335,7 +1335,7 @@
             "size": "md"
           },
           "description": {
-            "txt": "Imports generated packages and renders cards, loading the MathJax 4 runtime from the configured jsDelivr URL."
+            "txt": "Imports generated packages and renders cards with the MathJax that each Anki client provides."
           },
           "tags": [
             "external"

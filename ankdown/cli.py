@@ -7,6 +7,11 @@ from pathlib import Path
 import genanki
 import cyclopts
 
+if __package__:
+    from ankdown.inline_macros import inline_macros
+else:  # Run as a file, where ankdown.py in this directory hides the package.
+    from inline_macros import inline_macros
+
 app = cyclopts.App()
 
 import os
@@ -58,6 +63,8 @@ def load_renderer_assets(path: Path | None) -> RendererAssets:
 
 class Card(BaseModel):
     id: str | None = Field(default=None, min_length=1)
+    # The note's identity in Anki. Without it, the rendered content decides.
+    guid: str | None = Field(default=None, min_length=1)
     front: str
     back: str
     tags: List[str] = Field(default_factory=list)
@@ -95,9 +102,7 @@ class AnkdownModel(genanki.Model):
         model_id = simple_hash(model_name)
         base_dir = os.path.dirname(__file__)
 
-        # Load MathJax 4 config template. The macros and the stmaryrd package are bundled
-        # separately as the media file _ankdown_macros.js (see compile()); this template
-        # loads them.
+        # Anki's own MathJax renders the cards; the formulas carry their macros.
         mathjax_path = os.path.join(base_dir, "mathjax.html")
         with open(mathjax_path, "r") as f:
             mathjax_content = f.read()
@@ -155,14 +160,19 @@ def _compile_json(raw_input: str, output: str, assets: RendererAssets):
 
     for card in deck_input.cards:
         all_tags = list(set(deck_input.meta.tags + card.tags))
-        # Stable GUID based on front and back content
-        note_id = simple_hash(card.front + card.back)
+        # The content as authored, before macros are inlined, so that a change of
+        # the macro set keeps the identity.
+        guid = card.guid or str(simple_hash(card.front + card.back))
 
         note = genanki.Note(
             model=model,
-            fields=[card.front, card.back, str(note_id)],
+            fields=[
+                inline_macros(card.front, assets.macros),
+                inline_macros(card.back, assets.macros),
+                guid,
+            ],
             tags=all_tags,
-            guid=note_id,
+            guid=guid,
         )
         deck.add_note(note)
 
@@ -172,9 +182,8 @@ def _compile_json(raw_input: str, output: str, assets: RendererAssets):
 
     media_files = []
     with tempfile.TemporaryDirectory() as tmpdir:
-        # Bundle the generated MathJax macros and the stmaryrd package as a protected
-        # media file. It carries "{{" in macro bodies, so it must be an external file,
-        # not inline in the card template.
+        # Record the renderer inputs of this package as a protected media file. The
+        # cards do not load it; consumers read it to check what a package was built from.
         macros_js_path = os.path.join(tmpdir, "_ankdown_macros.js")
         with open(macros_js_path, "w") as f:
             f.write(
