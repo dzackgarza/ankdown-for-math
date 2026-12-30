@@ -44,6 +44,11 @@ The filter emits this value as the card's JSON `id` and removes the `card-id`
 attribute from its rendered front. Package GUIDs depend on the rendered front and
 back content; changing only the supplied ID keeps the same package GUID.
 
+A tool that writes the JSON can set a card's `guid`. The package then uses it as
+the note's GUID, so an edited card updates the existing note and keeps its review
+history. To adopt this for a published deck, supply the GUID that the note already
+has: a new GUID imports as a second note.
+
 ### 3. Compiling
 Run the following command to generate your deck:
 
@@ -65,6 +70,10 @@ Every deck in a directory build uses the same loaded pair.
 
 ## Features
 - **Semantic Lists**: No custom separators (`%`, `---`) required.
-- **Math Support**: Full Pandoc/LaTeX math integration.
+- **Math Support**: Full Pandoc/LaTeX math integration. Each formula carries the
+  definitions of the macros it uses, and the MathJax built into Anki renders it, so
+  cards display offline and on desktop and mobile clients. MathJax keeps a definition
+  for the rest of a review session, so a macro that redefines a standard command also
+  affects cards of other decks in that session.
 - **Validation**: Fail-early validation of card structure and fields.
 - **Media**: Automated image inclusion from Markdown source.
